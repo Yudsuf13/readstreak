@@ -88,6 +88,9 @@ object ReadingRepository {
         db.recapDao().clearForBook(bookId)
         db.readingSessionDao().deleteForBook(bookId)
         db.highlightDao().clearForBook(bookId)
+        db.textNoteDao().clearForBook(bookId)
+        db.freeTextBoxDao().clearForBook(bookId)
+        db.penStrokeDao().clearForBook(bookId)
         PdfTextExtractor.clearCache(bookId)
         db.bookDao().deleteById(bookId)
     }

@@ -19,7 +19,7 @@ import androidx.core.content.ContextCompat
 import dev.nitika.readstreak.ui.ChapterEditScreen
 import dev.nitika.readstreak.ui.LibraryScreen
 import dev.nitika.readstreak.ui.ProfileScreen
-import dev.nitika.readstreak.ui.ReaderScreen
+import dev.nitika.readstreak.ui.theme.ReaderScreen
 import dev.nitika.readstreak.ui.RecapScreen
 import dev.nitika.readstreak.ui.SettingsScreen
 import dev.nitika.readstreak.ui.TodayScreen

@@ -78,3 +78,49 @@ data class Highlight(
     val colorHex: String,
     val createdAt: Long = System.currentTimeMillis()
 )
+
+/** Selected passage with a hidden note. Rendered as an underline, not a highlight fill. */
+@Entity(tableName = "text_notes", indices = [Index(value = ["bookId", "page"])])
+data class TextNote(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val bookId: Long,
+    val page: Int,
+    val text: String,
+    val rectsJson: String,
+    val note: String,
+    val createdAt: Long = System.currentTimeMillis()
+)
+
+/**
+ * Free-floating text on a page. x/y/w/h are normalized to the page (0f..1f)
+ * so the box stays put under zoom and pan.
+ */
+@Entity(tableName = "free_text_boxes", indices = [Index(value = ["bookId", "page"])])
+data class FreeTextBox(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val bookId: Long,
+    val page: Int,
+    val x: Float,
+    val y: Float,
+    val w: Float,
+    val h: Float,
+    val text: String,
+    val fontSize: Float,
+    val colorHex: String,
+    val createdAt: Long = System.currentTimeMillis()
+)
+
+/**
+ * One finger-drawn stroke. pointsJson is a list of normalized (x, y) points.
+ * strokeWidth is in dp at 1× zoom and scales with the page.
+ */
+@Entity(tableName = "pen_strokes", indices = [Index(value = ["bookId", "page"])])
+data class PenStroke(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val bookId: Long,
+    val page: Int,
+    val pointsJson: String,
+    val colorHex: String,
+    val strokeWidth: Float,
+    val createdAt: Long = System.currentTimeMillis()
+)

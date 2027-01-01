@@ -148,3 +148,75 @@ interface HighlightDao {
     @Query("DELETE FROM highlights WHERE bookId = :bookId")
     suspend fun clearForBook(bookId: Long)
 }
+
+@Dao
+interface TextNoteDao {
+    @Query("SELECT * FROM text_notes WHERE bookId = :bookId AND page = :page ORDER BY createdAt")
+    fun observeForPage(bookId: Long, page: Int): Flow<List<TextNote>>
+
+    @Query("SELECT * FROM text_notes WHERE bookId = :bookId ORDER BY page, createdAt")
+    fun observeForBook(bookId: Long): Flow<List<TextNote>>
+
+    @Query("SELECT * FROM text_notes WHERE bookId = :bookId ORDER BY page, createdAt")
+    suspend fun getForBook(bookId: Long): List<TextNote>
+
+    @Insert
+    suspend fun insert(note: TextNote): Long
+
+    @Update
+    suspend fun update(note: TextNote)
+
+    @Query("DELETE FROM text_notes WHERE id = :id")
+    suspend fun deleteById(id: Long)
+
+    @Query("DELETE FROM text_notes WHERE bookId = :bookId")
+    suspend fun clearForBook(bookId: Long)
+}
+
+@Dao
+interface FreeTextBoxDao {
+    @Query("SELECT * FROM free_text_boxes WHERE bookId = :bookId AND page = :page ORDER BY createdAt")
+    fun observeForPage(bookId: Long, page: Int): Flow<List<FreeTextBox>>
+
+    @Query("SELECT * FROM free_text_boxes WHERE bookId = :bookId ORDER BY page, createdAt")
+    fun observeForBook(bookId: Long): Flow<List<FreeTextBox>>
+
+    @Query("SELECT * FROM free_text_boxes WHERE bookId = :bookId ORDER BY page, createdAt")
+    suspend fun getForBook(bookId: Long): List<FreeTextBox>
+
+    @Insert
+    suspend fun insert(box: FreeTextBox): Long
+
+    @Update
+    suspend fun update(box: FreeTextBox)
+
+    @Query("DELETE FROM free_text_boxes WHERE id = :id")
+    suspend fun deleteById(id: Long)
+
+    @Query("DELETE FROM free_text_boxes WHERE bookId = :bookId")
+    suspend fun clearForBook(bookId: Long)
+}
+
+@Dao
+interface PenStrokeDao {
+    @Query("SELECT * FROM pen_strokes WHERE bookId = :bookId AND page = :page ORDER BY createdAt")
+    fun observeForPage(bookId: Long, page: Int): Flow<List<PenStroke>>
+
+    @Query("SELECT * FROM pen_strokes WHERE bookId = :bookId ORDER BY page, createdAt")
+    fun observeForBook(bookId: Long): Flow<List<PenStroke>>
+
+    @Query("SELECT * FROM pen_strokes WHERE bookId = :bookId ORDER BY page, createdAt")
+    suspend fun getForBook(bookId: Long): List<PenStroke>
+
+    @Insert
+    suspend fun insert(stroke: PenStroke): Long
+
+    @Query("DELETE FROM pen_strokes WHERE id = :id")
+    suspend fun deleteById(id: Long)
+
+    @Query("DELETE FROM pen_strokes WHERE bookId = :bookId AND page = :page")
+    suspend fun deleteForPage(bookId: Long, page: Int)
+
+    @Query("DELETE FROM pen_strokes WHERE bookId = :bookId")
+    suspend fun clearForBook(bookId: Long)
+}

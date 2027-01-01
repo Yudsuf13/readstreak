@@ -1,6 +1,7 @@
 package dev.nitika.readstreak.data
 
 import androidx.room.Entity
+import androidx.room.Index
 import androidx.room.PrimaryKey
 
 @Entity(tableName = "books")
@@ -65,4 +66,15 @@ data class Recap(
     val upToChapterId: Long,
     val generatedAt: Long = System.currentTimeMillis(),
     val content: String
+)
+
+@Entity(tableName = "highlights", indices = [Index(value = ["bookId", "page"])])
+data class Highlight(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val bookId: Long,
+    val page: Int,
+    val text: String,
+    val rectsJson: String,
+    val colorHex: String,
+    val createdAt: Long = System.currentTimeMillis()
 )

@@ -123,3 +123,28 @@ interface RecapDao {
     @Query("DELETE FROM recaps WHERE bookId = :bookId")
     suspend fun clearForBook(bookId: Long)
 }
+
+@Dao
+interface HighlightDao {
+    @Query("SELECT * FROM highlights WHERE bookId = :bookId AND page = :page ORDER BY createdAt")
+    fun observeForPage(bookId: Long, page: Int): Flow<List<Highlight>>
+
+    // Used by the bottom sheet, so it refreshes when a row is deleted.
+    @Query("SELECT * FROM highlights WHERE bookId = :bookId ORDER BY page, createdAt")
+    fun observeForBook(bookId: Long): Flow<List<Highlight>>
+
+    @Query("SELECT * FROM highlights WHERE bookId = :bookId ORDER BY page, createdAt")
+    suspend fun getForBook(bookId: Long): List<Highlight>
+
+    @Insert
+    suspend fun insert(highlight: Highlight): Long
+
+    @Update
+    suspend fun update(highlight: Highlight)
+
+    @Query("DELETE FROM highlights WHERE id = :id")
+    suspend fun deleteById(id: Long)
+
+    @Query("DELETE FROM highlights WHERE bookId = :bookId")
+    suspend fun clearForBook(bookId: Long)
+}

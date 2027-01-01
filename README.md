@@ -33,6 +33,12 @@ ReadStreak solves both: pick a book, read for 10 minutes a day, keep a streak. I
 - ✨ **Welcome-back recap** after 2+ days away — 5 bullet points, on-device, spoiler-free
 - 🏷 **Focus book** — one priority book, switchable
 - 📴 **Fully offline** for v0.1
+- - ✍️ **Text selection & multi-color highlights** with tap-and-drag
+- 📝 **Hidden notes attached to text** (tap underlined text to view/edit)
+- 🔤 **Draggable transparent text boxes** over pages (for labeling figures)
+- 🖊️ **Finger-friendly pen mode** with 4 colors, thin/thick, undo & clear page
+- 📖 **Offline dictionary** — select a word and tap DEFINE
+- 📑 **Annotations sheet** per book (highlights, notes, boxes, drawings)
 
 ## Design principles
 

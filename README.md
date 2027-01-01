@@ -52,6 +52,6 @@ ReadStreak solves both: pick a book, read for 10 minutes a day, keep a streak. I
 Build from source with Android Studio (Hedgehog or later):
 
 ```bash
-git clone https://github.com/<your-username>/readstreak.git
+git clone https://github.com/Yudsuf13/readstreak.git
 cd readstreak
 # Open in Android Studio → Run ▶

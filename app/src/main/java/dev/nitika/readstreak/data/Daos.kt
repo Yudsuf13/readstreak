@@ -1,0 +1,125 @@
+package dev.nitika.readstreak.data
+
+import androidx.room.Dao
+import androidx.room.Insert
+import androidx.room.Query
+import androidx.room.Update
+import androidx.room.Upsert
+import kotlinx.coroutines.flow.Flow
+
+@Dao
+interface BookDao {
+    @Query("SELECT * FROM books ORDER BY importedAt DESC")
+    fun observeAll(): Flow<List<Book>>
+
+    @Query("SELECT * FROM books WHERE isFocus = 1 LIMIT 1")
+    fun observeFocus(): Flow<Book?>
+
+    @Query("SELECT * FROM books WHERE isFocus = 1 LIMIT 1")
+    suspend fun getFocus(): Book?
+
+    @Query("SELECT * FROM books WHERE id = :id")
+    suspend fun getById(id: Long): Book?
+
+    @Query("SELECT COUNT(*) FROM books WHERE isFocus = 1")
+    suspend fun focusCount(): Int
+
+    @Insert
+    suspend fun insert(book: Book): Long
+
+    @Update
+    suspend fun update(book: Book)
+
+    @Query("UPDATE books SET isFocus = 0")
+    suspend fun clearFocus()
+
+    @Query("SELECT * FROM books")
+    suspend fun getAll(): List<Book>
+
+    @Query("SELECT * FROM books WHERE status = 'finished' ORDER BY lastReadAt DESC LIMIT 5")
+    suspend fun getFinishedRecent(): List<Book>
+
+    @Query("DELETE FROM books WHERE id = :id")
+    suspend fun deleteById(id: Long)
+}
+
+@Dao
+interface ChapterDao {
+    @Query("SELECT * FROM chapters WHERE bookId = :bookId ORDER BY orderIndex")
+    suspend fun getForBook(bookId: Long): List<Chapter>
+
+    @Query("SELECT * FROM chapters WHERE id = :id")
+    suspend fun getById(id: Long): Chapter?
+
+    @Query("SELECT * FROM chapters WHERE bookId = :bookId AND startPage <= :page AND endPage >= :page ORDER BY startPage DESC LIMIT 1")
+    suspend fun getChapterForPage(bookId: Long, page: Int): Chapter?
+
+    @Insert
+    suspend fun insertAll(chapters: List<Chapter>)
+
+    @Update
+    suspend fun update(chapter: Chapter)
+
+    @Query("DELETE FROM chapters WHERE bookId = :bookId")
+    suspend fun clearForBook(bookId: Long)
+}
+
+@Dao
+interface ReadingSessionDao {
+    @Insert
+    suspend fun insert(session: ReadingSession): Long
+
+    @Query("SELECT * FROM reading_sessions ORDER BY startedAt DESC")
+    fun observeAll(): Flow<List<ReadingSession>>
+
+    @Query("DELETE FROM reading_sessions WHERE bookId = :bookId")
+    suspend fun deleteForBook(bookId: Long)
+}
+
+@Dao
+interface DailyProgressDao {
+    @Query("SELECT * FROM daily_progress WHERE date = :date")
+    suspend fun get(date: String): DailyProgress?
+
+    @Upsert
+    suspend fun upsert(progress: DailyProgress)
+
+    @Query("SELECT * FROM daily_progress WHERE date >= :since ORDER BY date")
+    fun observeSince(since: String): Flow<List<DailyProgress>>
+
+    @Query("SELECT * FROM daily_progress WHERE date = :date")
+    fun observeForDate(date: String): Flow<DailyProgress?>
+
+    @Query("SELECT * FROM daily_progress WHERE date >= :since ORDER BY date")
+    suspend fun getSince(since: String): List<DailyProgress>
+
+    @Query("SELECT SUM(minutesRead) FROM daily_progress")
+    suspend fun getTotalMinutes(): Int?
+
+    @Query("SELECT COUNT(*) FROM daily_progress WHERE minutesRead > 0")
+    suspend fun countActiveDays(): Int?
+}
+
+@Dao
+interface StreakDao {
+    @Query("SELECT * FROM streak_state WHERE id = 1")
+    fun observe(): Flow<StreakState?>
+
+    @Query("SELECT * FROM streak_state WHERE id = 1")
+    suspend fun get(): StreakState?
+
+    @Upsert
+    suspend fun upsert(state: StreakState)
+}
+
+@Dao
+interface RecapDao {
+    @Query("SELECT * FROM recaps WHERE bookId = :bookId ORDER BY generatedAt DESC LIMIT 1")
+    suspend fun getLatest(bookId: Long): Recap?
+
+    @Insert
+    suspend fun insert(recap: Recap): Long
+
+    @Query("DELETE FROM recaps WHERE bookId = :bookId")
+    suspend fun clearForBook(bookId: Long)
+}

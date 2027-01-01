@@ -1,4 +1,13 @@
 # ReadStreak
+## Screenshots
+
+| Today | Reader |
+|-------|--------|
+| ![Today](screenshots/today.png) | ![Reader](screenshots/reader.png) |
+
+| Recap | Profile |
+|-------|---------|
+| ![Recap](screenshots/recap.png) | ![Profile](screenshots/profile.png) |
 
 A local-first Android app that turns your PDF library into a reading habit.
 

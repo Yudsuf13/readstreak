@@ -1,13 +1,12 @@
 # ReadStreak
 ## Screenshots
 
-| Today | Reader |
-|-------|--------|
-| ![Today](screenshots/today.png) | ![Reader](screenshots/reader.png) |
-
-| Recap | Profile |
-|-------|---------|
-| ![Recap](screenshots/recap.png) | ![Profile](screenshots/profile.png) |
+<p float="left">
+  <img src="screenshots/today.png" width="200" />
+  <img src="screenshots/reader.png" width="200" />
+  <img src="screenshots/recap.png" width="200" />
+  <img src="screenshots/profile.png" width="200" />
+</p>
 
 A local-first Android app that turns your PDF library into a reading habit.
 
